@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const defaults = {
-  APP_NAME: "Calculator",
+  APP_NAME: "Calculator - Elmu Koding",
   APP_SLUG: "calculator",
   APP_VERSION: "1.0.0",
   APP_DESCRIPTION: "A free calculator for Android, iOS, and the web.",

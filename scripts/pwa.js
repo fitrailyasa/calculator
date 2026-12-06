@@ -151,7 +151,10 @@ function writePwa(dist, project, options) {
   const cacheName = `${project.APP_SLUG}-${crypto.createHash("sha256").update(urls.join("|")).digest("hex").slice(0, 10)}`;
   const manifest = {
     name: project.APP_NAME,
-    short_name: project.APP_NAME.slice(0, 12),
+    short_name: (project.APP_NAME.includes(" - ")
+      ? project.APP_NAME.split(" - ")[0]
+      : project.APP_NAME
+    ).slice(0, 12),
     description: project.APP_DESCRIPTION,
     start_url: options.startPath || "/",
     scope: "/",
