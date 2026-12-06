@@ -2,26 +2,26 @@ const fs = require("fs");
 const path = require("path");
 
 const defaults = {
-  APP_NAME: "App",
-  APP_SLUG: "app",
+  APP_NAME: "Calculator",
+  APP_SLUG: "calculator",
   APP_VERSION: "1.0.0",
-  APP_DESCRIPTION: "A mobile and web app.",
-  APP_AUTHOR: "Author",
-  APP_AUTHOR_EMAIL: "contact@example.com",
-  APP_PUBLISHER: "Publisher",
-  EXPO_OWNER: "expo-owner",
-  ANDROID_PACKAGE: "com.example.app",
-  IOS_BUNDLE_IDENTIFIER: "com.example.app",
+  APP_DESCRIPTION: "A free calculator for Android, iOS, and the web.",
+  APP_AUTHOR: "Fitra Ilyasa",
+  APP_AUTHOR_EMAIL: "contact@elmukoding.com",
+  APP_PUBLISHER: "Elmu Koding",
+  EXPO_OWNER: "fitrailyasa12",
+  ANDROID_PACKAGE: "com.elmukoding.calculator",
+  IOS_BUNDLE_IDENTIFIER: "com.elmukoding.calculator",
   IOS_BUILD_NUMBER: "1",
-  SITE_URL: "https://example.com",
-  PRIVACY_POLICY_URL: "https://example.com/privacy-policy.html",
-  TERMS_URL: "https://example.com/terms-and-conditions.html",
-  CONTACT_EMAIL: "contact@example.com",
-  EAS_PROJECT_ID: "",
-  DOMAIN: "example.com",
-  WEB_ROOT: "/var/www/app/dist",
-  ACCENT_COLOR: "#0a84ff",
-  THEME_STORAGE_KEY: "app-theme",
+  SITE_URL: "https://calculator.elmukoding.com",
+  PRIVACY_POLICY_URL: "https://calculator.elmukoding.com/privacy-policy.html",
+  TERMS_URL: "https://calculator.elmukoding.com/terms-and-conditions.html",
+  CONTACT_EMAIL: "contact@elmukoding.com",
+  EAS_PROJECT_ID: "59696758-c6de-449b-a794-9d76b46e1436",
+  DOMAIN: "calculator.elmukoding.com",
+  WEB_ROOT: "/var/www/calculator/dist",
+  ACCENT_COLOR: "#dc143c",
+  THEME_STORAGE_KEY: "calculator-theme",
   OFFLINE: "true",
 };
 
@@ -49,7 +49,6 @@ function parseEnvFile(file) {
 function loadProjectEnv(root = path.join(__dirname, "..")) {
   const fromFiles = {
     ...defaults,
-    ...parseEnvFile(path.join(root, ".env.example")),
     ...parseEnvFile(path.join(root, ".env")),
   };
   const merged = { ...fromFiles };
