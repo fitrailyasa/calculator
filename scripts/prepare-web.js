@@ -10,6 +10,7 @@ const site = project.SITE_URL;
 const iconVersion = crypto
   .createHash("sha256")
   .update(fs.readFileSync(path.join(__dirname, "..", "assets", "favicon", "favicon.ico")))
+  .update(fs.readFileSync(path.join(__dirname, "..", "assets", "favicon", "apple-touch-icon.png")))
   .digest("hex")
   .slice(0, 10);
 const iconHref = (file) => `/${file}?v=${iconVersion}`;
@@ -48,7 +49,7 @@ function addSocialMeta(html) {
 <meta name="twitter:description" content="${description}">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="${iconHref("favicon.ico")}" sizes="any">
-<link rel="apple-touch-icon" href="${iconHref("apple-touch-icon.png")}">
+<link rel="apple-touch-icon" href="${iconHref("apple-touch-icon.png")}" sizes="180x180">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 `;
   return html.replace("</head>", `${block}</head>`);
@@ -117,7 +118,7 @@ function buildPage(source, page) {
 <link rel="icon" href="${iconHref("favicon.ico")}" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="${iconHref("favicon-32x32.png")}">
 <link rel="icon" type="image/png" sizes="16x16" href="${iconHref("favicon-16x16.png")}">
-<link rel="apple-touch-icon" href="${iconHref("apple-touch-icon.png")}">
+<link rel="apple-touch-icon" href="${iconHref("apple-touch-icon.png")}" sizes="180x180">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="${site}/sitemap.xml">
 ${pwaHead(project)}
 ${canonical}<meta property="og:type" content="website">
