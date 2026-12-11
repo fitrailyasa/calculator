@@ -65,6 +65,17 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     name: env.APP_NAME,
     description: env.APP_DESCRIPTION,
   },
+  plugins: [
+    [
+      "expo-splash-screen",
+      {
+        image: "./assets/splash-icon.png",
+        imageWidth: 200,
+        resizeMode: "contain",
+        backgroundColor: "#000000",
+      },
+    ],
+  ],
   extra: {
     author: env.APP_AUTHOR,
     authorEmail: env.APP_AUTHOR_EMAIL,
